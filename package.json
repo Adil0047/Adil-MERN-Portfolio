@@ -1,0 +1,27 @@
+{
+  "name": "adil-naeem-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others --names client,server --prefix-colors cyan,magenta \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "check:api": "node --check api/index.js",
+    "check:server": "npm --prefix server run check",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "seed:projects": "npm --prefix server run seed:projects",
+    "verify": "npm run build && npm run check:api && npm run check:server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
