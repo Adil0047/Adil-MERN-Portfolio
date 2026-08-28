@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   ArrowDownRight,
@@ -12,14 +12,14 @@ import {
   MapPin,
   Server,
   TerminalSquare,
-} from "lucide-react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import ContactForm from "./components/ContactForm";
-import DeferredBackground from "./components/DeferredBackground";
-import Navbar from "./components/Navbar";
-import ProjectFeature from "./components/ProjectFeature";
-import SectionHeading from "./components/SectionHeading";
-import Typewriter from "./components/Typewriter";
+} from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import ContactForm from './components/ContactForm';
+import DeferredBackground from './components/DeferredBackground';
+import Navbar from './components/Navbar';
+import ProjectFeature from './components/ProjectFeature';
+import SectionHeading from './components/SectionHeading';
+import Typewriter from './components/Typewriter';
 import {
   education,
   experience,
@@ -27,8 +27,8 @@ import {
   languages,
   profile,
   skillGroups,
-} from "./data/portfolio";
-import useProjects from "./hooks/useProjects";
+} from './data/portfolio';
+import useProjects from './hooks/useProjects';
 
 const groupIcons = [Code2, Server, CircuitBoard, TerminalSquare];
 
@@ -39,18 +39,28 @@ const reveal = {
 
 export default function PortfolioHome() {
   const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 24, mass: 0.3 });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 24,
+    mass: 0.3,
+  });
   const displayProjects = useProjects();
 
   return (
     <div className="portfolio-shell">
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <DeferredBackground />
       <Navbar />
 
       <main id="main-content">
-        <section className="hero section-frame" id="home" aria-labelledby="hero-title">
+        <section
+          className="hero section-frame"
+          id="home"
+          aria-labelledby="hero-title"
+        >
           <motion.div
             className="hero__content"
             initial="hidden"
@@ -68,12 +78,18 @@ export default function PortfolioHome() {
             <motion.div className="hero__role" variants={reveal}>
               <Typewriter phrases={profile.roles} />
             </motion.div>
-            <motion.p className="hero__summary" variants={reveal}>{profile.summary}</motion.p>
+            <motion.p className="hero__summary" variants={reveal}>
+              {profile.summary}
+            </motion.p>
             <motion.div className="hero__actions" variants={reveal}>
               <a className="button button--accent" href="#projects">
                 Explore my work <ArrowDownRight size={18} />
               </a>
-              <a className="button button--ghost" href={profile.resume} download>
+              <a
+                className="button button--ghost"
+                href={profile.resume}
+                download
+              >
                 Download CV <Download size={17} />
               </a>
             </motion.div>
@@ -117,7 +133,11 @@ export default function PortfolioHome() {
           </div>
         </section>
 
-        <section className="about section-frame" id="about" aria-labelledby="about-title">
+        <section
+          className="about section-frame"
+          id="about"
+          aria-labelledby="about-title"
+        >
           <SectionHeading
             id="about-title"
             index="01"
@@ -129,7 +149,7 @@ export default function PortfolioHome() {
               className="about__story"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: '-100px' }}
               variants={reveal}
             >
               <p>{profile.about}</p>
@@ -157,7 +177,11 @@ export default function PortfolioHome() {
           </div>
         </section>
 
-        <section className="skills section-frame" id="skills" aria-labelledby="skills-title">
+        <section
+          className="skills section-frame"
+          id="skills"
+          aria-labelledby="skills-title"
+        >
           <SectionHeading
             id="skills-title"
             index="02"
@@ -174,7 +198,7 @@ export default function PortfolioHome() {
                   key={group.title}
                   initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: true, margin: '-60px' }}
                   transition={{ delay: index * 0.08 }}
                 >
                   <div className="skill-group__top">
@@ -184,7 +208,9 @@ export default function PortfolioHome() {
                   <h3>{group.title}</h3>
                   <p>{group.description}</p>
                   <ul>
-                    {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                    {group.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
                   </ul>
                 </motion.article>
               );
@@ -192,7 +218,11 @@ export default function PortfolioHome() {
           </div>
         </section>
 
-        <section className="projects section-frame" id="projects" aria-labelledby="projects-title">
+        <section
+          className="projects section-frame"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
           <SectionHeading
             id="projects-title"
             index="03"
@@ -202,12 +232,20 @@ export default function PortfolioHome() {
           />
           <div className="projects__list">
             {displayProjects.map((project, index) => (
-              <ProjectFeature key={project.id} project={project} index={index} />
+              <ProjectFeature
+                key={project.id}
+                project={project}
+                index={index}
+              />
             ))}
           </div>
         </section>
 
-        <section className="experience section-frame" id="experience" aria-labelledby="experience-title">
+        <section
+          className="experience section-frame"
+          id="experience"
+          aria-labelledby="experience-title"
+        >
           <SectionHeading
             id="experience-title"
             index="04"
@@ -223,7 +261,9 @@ export default function PortfolioHome() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <div className="timeline__marker"><span /></div>
+                <div className="timeline__marker">
+                  <span />
+                </div>
                 <div className="timeline__date">
                   <span>{item.period}</span>
                   <small>{item.location}</small>
@@ -231,14 +271,22 @@ export default function PortfolioHome() {
                 <div className="timeline__content">
                   <p>{item.company}</p>
                   <h3>{item.role}</h3>
-                  <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                  <ul>
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
               </motion.article>
             ))}
           </div>
         </section>
 
-        <section className="education section-frame" id="education" aria-labelledby="education-title">
+        <section
+          className="education section-frame"
+          id="education"
+          aria-labelledby="education-title"
+        >
           <SectionHeading
             id="education-title"
             index="05"
@@ -266,24 +314,36 @@ export default function PortfolioHome() {
           </div>
           <div className="languages">
             <span>Languages</span>
-            {languages.map((language) => <p key={language}>{language}</p>)}
+            {languages.map((language) => (
+              <p key={language}>{language}</p>
+            ))}
           </div>
         </section>
 
-        <section className="contact section-frame" id="contact" aria-labelledby="contact-title">
+        <section
+          className="contact section-frame"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
           <div className="contact__intro">
             <SectionHeading
               id="contact-title"
               index="06"
               eyebrow="Contact"
-              title="Let&apos;s build the next useful thing."
+              title="Let's build the next useful thing."
             />
             <p>
-              For opportunities, collaborations, or project conversations, send a message or reach out directly.
+              For opportunities, collaborations, or project conversations, send
+              a message or reach out directly.
             </p>
             <div className="contact__direct">
-              <a href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={16} /></a>
-              <a href={`tel:${profile.phone.replace(/-/g, "")}`}>{profile.phone}</a>
+              <a href={`mailto:${profile.email}`}>
+                {profile.email}
+                <ArrowUpRight size={16} />
+              </a>
+              <a href={`tel:${profile.phone.replace(/-/g, '')}`}>
+                {profile.phone}
+              </a>
             </div>
           </div>
           <ContactForm />
@@ -294,10 +354,17 @@ export default function PortfolioHome() {
         <div className="footer__mark">AN</div>
         <p>Designed and engineered by Adil Naeem.</p>
         <div className="footer__links">
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
           <a href={`mailto:${profile.email}`}>Email</a>
-          <a href={profile.resume} download>Resume</a>
+          <a href={profile.resume} download>
+            Resume
+          </a>
+          <a href="/admin">Admin Login</a>
         </div>
         <small>© {new Date().getFullYear()} Adil Naeem</small>
       </footer>
